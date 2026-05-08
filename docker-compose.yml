@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mt_fitness_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mtfit
+      POSTGRES_PASSWORD: mtfit_password
+      POSTGRES_DB: mtfit
+    ports:
+      - "5432:5432"
+    volumes:
+      - mt_fitness_pg:/var/lib/postgresql/data
+volumes:
+  mt_fitness_pg:
